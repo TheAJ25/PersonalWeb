@@ -15,9 +15,3 @@ export interface Blog {
   date: string;
   link: string;
 }
-
-export interface Testimonial {
-  author: string;
-  text: string;
-  position: string;
-} 

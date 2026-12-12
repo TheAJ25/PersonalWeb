@@ -4,61 +4,85 @@
 
 @import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap") layer(fonts);
 
+:root {
+  --background: #DED2BD;
+  --secondary-background: #EDE3D0;
+  --card-inner: #F6EFE2;
+  --foreground: #181410;
+  --main: #FF5E1A;
+  --main-foreground: #181410;
+  --border: #181410;
+  --shadow-color: #181410;
+}
+
 @layer base {
+  @media (min-width: 1024px) {
+    html {
+      font-size: 110%;
+    }
+  }
+
   body {
-    background-color: #ffffff;
+    background-color: var(--background);
+    background-image:
+      linear-gradient(to right, rgba(24, 20, 16, 0.065) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(24, 20, 16, 0.065) 1px, transparent 1px);
+    background-size: 44px 44px;
+    color: var(--foreground);
     font-family: "Pixelify Sans", monospace;
+  }
+
+  ::selection {
+    background-color: var(--main);
+    color: var(--main-foreground);
+  }
+
+  ::-moz-selection {
+    background-color: var(--main);
+    color: var(--main-foreground);
   }
 }
 
 .glitch-text {
   position: relative;
-  animation: glitch 1s infinite;
+  animation: glitch 1.6s infinite;
 }
 
 .retro-button {
-  @apply px-4 py-2 w-full text-left;
-  background: #ffffff;
-  border: 2px solid #000;
-  /* position: relative; */
-  transition: all 0.1s ease;
+  @apply px-4 py-2 w-full text-left rounded-base font-bold;
+  background: var(--card-inner);
+  color: var(--foreground);
+  border: 2px solid var(--border);
+  box-shadow: 4px 4px 0px 0px var(--shadow-color);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease, color 0.15s ease;
   font-family: "Pixelify Sans", monospace;
 }
 
+.retro-button:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px var(--shadow-color);
+}
+
 .retro-button:active {
-  background: #e0e0e0;
-  box-shadow: inset 1px 1px 0 0 #000000, inset -1px -1px 0 0 #ffffff;
-  transform: translateY(1px);
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px 0px var(--shadow-color);
 }
 
 @keyframes glitch {
-  0% {
-    text-shadow: 0.05em 0 0 #000000, -0.03em -0.04em 0 #000000,
-      0.025em 0.04em 0 #000000;
-  }
+  0%,
   15% {
-    text-shadow: 0.05em 0 0 #000000, -0.03em -0.04em 0 #000000,
-      0.025em 0.04em 0 #000000;
+    text-shadow: 2px 0 0 #FF5E1A, -2px 0 0 #B7AA92;
   }
-  16% {
-    text-shadow: -0.05em -0.025em 0 #000000, 0.025em 0.035em 0 #000000,
-      -0.05em -0.05em 0 #000000;
-  }
+  16%,
   49% {
-    text-shadow: -0.05em -0.025em 0 #000000, 0.025em 0.035em 0 #000000,
-      -0.05em -0.05em 0 #000000;
+    text-shadow: -2px 1px 0 #FF5E1A, 2px -1px 0 #B7AA92;
   }
-  50% {
-    text-shadow: 0.05em 0.035em 0 #000000, 0.03em 0 0 #000000,
-      0 -0.04em 0 #000000;
-  }
+  50%,
   99% {
-    text-shadow: 0.05em 0.035em 0 #000000, 0.03em 0 0 #000000,
-      0 -0.04em 0 #000000;
+    text-shadow: 2px -1px 0 #B7AA92, -1px 2px 0 #FF5E1A;
   }
   100% {
-    text-shadow: -0.05em 0 0 #000000, -0.025em -0.04em 0 #000000,
-      -0.04em -0.025em 0 #000000;
+    text-shadow: 2px 0 0 #FF5E1A, -2px 0 0 #B7AA92;
   }
 }
 
@@ -69,13 +93,7 @@
 
 /* Hide scrollbar for IE, Edge and Firefox */
 .no-scrollbar {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
-}
-
-#buttonId {
-  box-shadow: 2px 2px 0 black, -2px -2px 0 black;
-  border: 0px;
-  /* width: 70%; */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 

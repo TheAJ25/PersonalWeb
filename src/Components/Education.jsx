@@ -2,38 +2,37 @@
 
 import React from "react";
 import { Work as Briefcase } from "@mui/icons-material";
+import { Card, WindowHeader } from "@/Components/ui/card";
+import { Badge } from "@/Components/ui/badge";
 
 const Education = () => {
   return (
-    <section id="experience" className="bg-white border-2 border-black">
-      <div className="bg-black text-white px-2 py-2 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <Briefcase fontSize="small" />
-          <span>EXPERIENCE.exe & EDUCATION.exe</span>
-        </div>
-        <div className="flex gap-2">
-          <button className="w-3 h-3 bg-white rounded-full" />
-          <button className="w-3 h-3 bg-white rounded-full" />
-          <button className="w-3 h-3 bg-white rounded-full" />
-        </div>
-      </div>
+    <Card id="experience" className="overflow-hidden scroll-mt-16 md:scroll-mt-4">
+      <WindowHeader
+        title="EXPERIENCE.exe & EDUCATION.exe"
+        icon={<Briefcase fontSize="small" />}
+        tone="ink"
+      />
 
-      <div className="p-4 space-y-6">
+      <div className="p-2.5 space-y-3">
         {/* EXPERIENCE SECTION */}
         <div>
-          <div className="bg-black text-white px-3 py-1 text-sm font-bold tracking-wider mb-4">
-            // EXPERIENCE
+          <div className="inline-flex items-center gap-2 rounded-base border-2 border-border bg-ink text-offwhite px-3 py-1 text-sm font-pixel font-bold tracking-wider shadow-shadow-sm mb-2">
+            <span>{"// EXPERIENCE"}</span>
           </div>
 
-          <div className="space-y-4">
-            <div className="border-b-2 border-black pb-4">
-              <h3 className="text-xl font-bold mb-1">
-                Packaged App Developer Associate (Full-Stack)
-              </h3>
-              <p className="text-black font-medium mb-2">
-                Accenture, Bengaluru (Oct 2025 – Present)
+          <div className="space-y-2">
+            <div className="rounded-base border-2 border-border bg-card-inner p-3 shadow-shadow">
+              <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
+                <h3 className="text-lg sm:text-xl font-pixel font-bold text-ink">
+                  Packaged App Developer Associate (Full-Stack)
+                </h3>
+                <Badge variant="default">Oct 2025 – Present</Badge>
+              </div>
+              <p className="text-accent font-pixel font-bold text-sm mb-3">
+                Accenture, Bengaluru
               </p>
-              <ul className="list-disc ml-5 text-black space-y-1.5">
+              <ul className="list-disc ml-5 text-ink font-pixel text-sm sm:text-base space-y-1.5 leading-snug">
                 <li>
                   Architected and maintained enterprise compliance and internal
                   audit web modules for the European financial post-trade
@@ -63,14 +62,17 @@ const Education = () => {
               </ul>
             </div>
 
-            <div>
-              <h3 className="text-xl font-bold mb-1">
-                Workday Integration Intern
-              </h3>
-              <p className="text-black font-medium mb-2">
-                Accenture, Bengaluru (Feb 2025 – Jun 2025)
+            <div className="rounded-base border-2 border-border bg-card-inner p-3 shadow-shadow">
+              <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
+                <h3 className="text-lg sm:text-xl font-pixel font-bold text-ink">
+                  Workday Integration Intern
+                </h3>
+                <Badge variant="default">Feb 2025 – Jun 2025</Badge>
+              </div>
+              <p className="text-accent font-pixel font-bold text-sm mb-3">
+                Accenture, Bengaluru
               </p>
-              <ul className="list-disc ml-5 text-black space-y-1.5">
+              <ul className="list-disc ml-5 text-ink font-pixel text-sm sm:text-base space-y-1.5 leading-snug">
                 <li>
                   Developed end-to-end HCM integration solutions using Workday
                   Studio, Core Connectors, and Enterprise Interface Builder
@@ -92,51 +94,53 @@ const Education = () => {
 
         {/* EDUCATION SECTION */}
         <div>
-          <div className="bg-black text-white px-3 py-1 text-sm font-bold tracking-wider mb-4">
-            // EDUCATION
+          <div className="inline-flex items-center gap-2 rounded-base border-2 border-border bg-ink text-offwhite px-3 py-1 text-sm font-pixel font-bold tracking-wider shadow-shadow-sm mb-2">
+            <span>{"// EDUCATION"}</span>
           </div>
 
-          <div className="space-y-4">
-            <div className="border-b-2 border-black pb-4">
-              <h3 className="text-xl font-bold mb-1">
-                B.Tech in Information Technology
-              </h3>
-              <p className="text-black mb-1">
+          <div className="space-y-2">
+            <div className="rounded-base border-2 border-border bg-card-inner p-3 shadow-shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h3 className="text-lg font-pixel font-bold text-ink">
+                  B.Tech in Information Technology
+                </h3>
+                <Badge variant="default">8.38 CGPA</Badge>
+              </div>
+              <p className="text-ink/85 font-pixel text-sm">
                 B.P. Poddar Institute of Management and Technology, MAKAUT
                 (2021 – 2025)
               </p>
-              <ul className="list-disc ml-5 text-black">
-                <li>8.38 CGPA</li>
-              </ul>
             </div>
 
-            <div className="border-b-2 border-black pb-4">
-              <h3 className="text-xl font-bold mb-1">
-                Higher Secondary Education (12th)
-              </h3>
-              <p className="text-black mb-1">
-                Ushumpur Adarsha Uchcha Vidyalaya
-              </p>
-              <ul className="list-disc ml-5 text-black">
-                <li>82.2%</li>
-              </ul>
-            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2 gap-2">
+              <div className="rounded-base border-2 border-border bg-card-inner p-3 shadow-shadow-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <h3 className="text-base font-pixel font-bold text-ink">
+                    Higher Secondary (12th)
+                  </h3>
+                  <Badge variant="default">82.2%</Badge>
+                </div>
+                <p className="text-ink/85 font-pixel text-sm">
+                  Ushumpur Adarsha Uchcha Vidyalaya
+                </p>
+              </div>
 
-            <div>
-              <h3 className="text-xl font-bold mb-1">
-                Secondary Education (10th)
-              </h3>
-              <p className="text-black mb-1">
-                Ushumpur Adarsha Uchcha Vidyalaya
-              </p>
-              <ul className="list-disc ml-5 text-black">
-                <li>87.3%</li>
-              </ul>
+              <div className="rounded-base border-2 border-border bg-card-inner p-3 shadow-shadow-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <h3 className="text-base font-pixel font-bold text-ink">
+                    Secondary (10th)
+                  </h3>
+                  <Badge variant="default">87.3%</Badge>
+                </div>
+                <p className="text-ink/85 font-pixel text-sm">
+                  Ushumpur Adarsha Uchcha Vidyalaya
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </section>
+    </Card>
   );
 };
 

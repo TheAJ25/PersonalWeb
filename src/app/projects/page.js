@@ -5,7 +5,13 @@ import { motion } from "framer-motion";
 import { projects } from "@/utils/data/projectData";
 import LaunchIcon from "@mui/icons-material/Launch";
 import GitHubIcon from "@mui/icons-material/GitHub";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import FolderOpenIcon from "@mui/icons-material/FolderOpen";
 import Image from "next/image";
+import Link from "next/link";
+import { Card, WindowHeader } from "@/Components/ui/card";
+import { Badge } from "@/Components/ui/badge";
+import { buttonVariants } from "@/Components/ui/button";
 
 const Projects = () => {
   return (
@@ -13,39 +19,51 @@ const Projects = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 1.3 }}
-      className="min-h-screen bg-white text-black"
+      transition={{ duration: 0.6 }}
+      className="min-h-screen text-ink py-8 px-4 sm:px-6"
     >
-      <div className="flex flex-col p-6 max-w-6xl mx-auto ">
-        <h1 className="text-4xl font-bold text-center mb-12 pb-2 font-mono border-b-4 border-black inline-block">
-          My Projects
-        </h1>
+      <div className="max-w-6xl mx-auto">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <Link
+            href="/"
+            className={buttonVariants({
+              variant: "neutral",
+              size: "default",
+            })}
+          >
+            <ArrowBackIcon fontSize="small" />
+            <span>Back to Home</span>
+          </Link>
 
-        <div className="space-y-12">
+          <div className="rounded-base border-2 border-border bg-secondary-background px-5 py-2.5 shadow-shadow flex items-center gap-3">
+            <span className="px-2 py-0.5 text-xs font-pixel font-bold rounded-[4px] border border-border bg-accent text-ink">
+              ARCHIVE
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-pixel font-bold tracking-wide text-ink">
+              MY_PROJECTS.exe
+            </h1>
+          </div>
+        </div>
+
+        <div className="space-y-8">
           {projects.map((project, index) => (
-            <div key={index} className="transform transition-all duration-300 hover:scale-[1.02]">
-              <motion.div
-                key={index}
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: index * 0.1 }}
-                className="border-2 border-black rounded-lg shadow-lg overflow-hidden"
-              >
-                {/* Project Header */}
-                <div className="bg-black text-white px-6 py-4 flex items-center justify-between">
-                  <span className="text-2xl font-mono">{project.title}</span>
-                  <div className="flex gap-2">
-                    <button className="w-3 h-3 bg-white rounded-full" />
-                    <button className="w-3 h-3 bg-white rounded-full" />
-                    <button className="w-3 h-3 bg-white rounded-full" />
-                  </div>
-                </div>
+            <motion.div
+              key={index}
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: index * 0.08 }}
+            >
+              <Card className="overflow-hidden">
+                <WindowHeader
+                  title={project.title}
+                  icon={<FolderOpenIcon fontSize="small" />}
+                  tone="ink"
+                />
 
-                {/* Project Content */}
                 <div className="flex flex-col md:flex-row">
                   {/* Image Section */}
-                  <div className="md:w-1/3 p-6 flex items-center justify-center ">
-                    <div className="relative w-full h-0 pb-[56.25%] border-2 border-black rounded-md overflow-hidden ">
+                  <div className="md:w-1/3 p-5 flex items-center justify-center">
+                    <div className="relative w-full h-0 pb-[56.25%] rounded-base border-2 border-border bg-card-inner shadow-shadow overflow-hidden">
                       <Image
                         src={project.image}
                         alt={project.title}
@@ -56,56 +74,59 @@ const Projects = () => {
                     </div>
                   </div>
 
-
-
                   {/* Details Section */}
-                  <div className="md:w-2/3 p-6 space-y-6">
-                    <p className="text-base text-black">{project.detailedDescription}</p>
+                  <div className="md:w-2/3 p-5 sm:p-6 space-y-5">
+                    <div className="rounded-base border-2 border-border bg-card-inner p-4 shadow-shadow-sm">
+                      <p className="text-sm sm:text-base font-pixel text-ink leading-snug">
+                        {project.detailedDescription}
+                      </p>
+                    </div>
 
                     {/* Technologies Used */}
                     <div>
-                      <h3 className="font-bold text-lg">Technologies Used:</h3>
-                      <div className="flex flex-wrap gap-2 mt-2">
+                      <h3 className="font-pixel font-bold text-base text-ink mb-2">
+                        {"// Technologies Used"}
+                      </h3>
+                      <div className="flex flex-wrap gap-2">
                         {project.technologies?.map((tech, techIndex) => (
-                          <span
-                            key={techIndex}
-                            className="px-3 py-1 text-sm font-mono border-2 border-black rounded-full"
-                          >
+                          <Badge key={techIndex} variant="neutral">
                             {tech}
-                          </span>
+                          </Badge>
                         ))}
                       </div>
                     </div>
 
                     {/* Buttons */}
-                    <div className="flex items-center justify-center gap-6 pt-4 w-full">
+                    <div className="flex flex-col sm:flex-row gap-3 pt-1">
                       <a
                         href={project.liveDemo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="border-2 w-1/2 border-black flex items-center justify-center gap-2 p-2 rounded-md hover:bg-black hover:text-white transition-colors duration-300"
+                        className={buttonVariants({
+                          variant: "default",
+                          className: "flex-1",
+                        })}
                       >
-                        <div className="flex items-center justify-center gap-2">
-                          <LaunchIcon fontSize="small" />
-                          <span>Live Demo</span>
-                        </div>
+                        <LaunchIcon fontSize="small" />
+                        <span>Live Demo</span>
                       </a>
                       <a
                         href={project.sourceCode}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="border-2 w-1/2 border-black flex items-center justify-center gap-2 p-2 rounded-md hover:bg-black hover:text-white transition-colors duration-300"
+                        className={buttonVariants({
+                          variant: "neutral",
+                          className: "flex-1",
+                        })}
                       >
-                        <div className="flex items-center justify-center gap-2">
-                          <GitHubIcon fontSize="small" />
-                          <span>Source Code</span>
-                        </div>
+                        <GitHubIcon fontSize="small" />
+                        <span>Source Code</span>
                       </a>
                     </div>
                   </div>
                 </div>
-              </motion.div>
-            </div>
+              </Card>
+            </motion.div>
           ))}
         </div>
       </div>
